@@ -1,0 +1,40 @@
+{
+  "name": "change-app",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Change – You can do it. Life-Coach als App für iOS und Android (Capacitor)",
+  "scripts": {
+    "android": "node tools/build.mjs && (test -d android || npx cap add android) && node tools/native-setup.mjs && npx cap sync android && npx cap open android",
+    "ios": "node tools/build.mjs && (test -d ios || npx cap add ios) && node tools/native-setup.mjs && npx cap sync ios && npx cap open ios",
+    "sync": "node tools/build.mjs && npx cap sync",
+    "icons": "npx @capacitor/assets generate --iconBackgroundColor '#FF4D9D' --splashBackgroundColor '#FCFBFF'",
+    "serve": "npx http-server www -p 8080 -c-1",
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs && node tests/harness.mjs && node tests/run.cjs",
+    "native": "node tools/native-setup.mjs",
+    "test:iphone": "node tools/build.mjs && CRAWL_NATIVE=1 CRAWL_OWN=1 APP_TEST=file://$PWD/www/index.html node tests/crawl.cjs",
+    "test:android": "node tools/build.mjs && CRAWL_OS=android CRAWL_NATIVE=1 CRAWL_OWN=1 APP_TEST=file://$PWD/www/index.html node tests/crawl.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/background-runner": "^3.0.0",
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capgo/capacitor-speech-recognition": "^8.0.0",
+    "@revenuecat/purchases-capacitor": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0",
+    "@fontsource/figtree": "^5.1.0",
+    "@fontsource/bricolage-grotesque": "^5.1.0",
+    "@fontsource/ibm-plex-mono": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

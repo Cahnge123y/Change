@@ -1,0 +1,23 @@
+{
+  "appId": "ch.kompass.lifecoach",
+  "appName": "Change",
+  "webDir": "www",
+  "backgroundColor": "#FCFBFF",
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#7357FF"
+    },
+    "BackgroundRunner": {
+      "label": "ch.kompass.lifecoach.alarm",
+      "src": "runners/background.js",
+      "event": "checkCommute",
+      "repeat": true,
+      "interval": 15,
+      "autoStart": true
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DEFAULT"
+    }
+  }
+}

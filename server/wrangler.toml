@@ -1,0 +1,26 @@
+# Für die Einrichtung mit wrangler (optional): npx wrangler deploy
+name = "change-ki"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# Tageszähler (KV): ID von "npx wrangler kv namespace create LIMITS" hier eintragen
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "HIER-KV-ID-EINTRAGEN"
+
+# Geräte-Sync (Ende-zu-Ende verschlüsselt): "npx wrangler r2 bucket create change-sync"
+[[r2_buckets]]
+binding = "SYNC_R2"
+bucket_name = "change-sync"
+
+# Burst-Limit pro IP: höchstens 30 Anfragen pro Minute
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[vars]
+MODEL = ""
+APP_URL = ""

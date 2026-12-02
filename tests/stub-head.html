@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}#splash{display:none!important}#splash{display:none!important}body{margin:0}</style><script>
+const J=p=>{
+ if(p.includes("Verständnis-Test"))return{fragen:[{typ:"mc",frage:"Q1?",optionen:["a","b","c","d"],richtig:0,erklaerung:"weil"},{typ:"offen",frage:"Q2?",loesung:"L",kriterien:"K"}]};
+ if(p.includes("Lies die Fotos"))return{pruefungen:[{titel:"Physik",fach:"Physik",art:"pruefung",datum:"2026-10-28",themen:[{name:"Optik",details:"x"}]}]};
+ if(p.includes("Präsentations-Trainerin"))return{gesamt:"gut",bewertungen:[{kriterium:"Struktur",punkte:4,kommentar:"ok"}],staerken:["a"],verbessern:["b"],naechster_schritt:"c"};
+ if(p.includes("aenderungen"))return{zusammenfassung:"x",aenderungen:[{typ:"notiz",beschreibung:"Notiz",text:"Mehr trinken"}]};
+ if(p.includes("Lagebericht"))return{ampel:"gelb",zusammenfassung:"x",was_tun:["a"],training:"locker",essen_tipp:"t",arzt:"",notfall:false,apotheke:true,wissen:"w"};
+ if(p.includes("persönliche Ziel"))return{minuten_pro_woche:120,minuten_pro_einheit:30,meilensteine:[{titel:"m1",bis:"2026-12-01"}],erste_schritte:["s"],tipp:"t"};
+ if(p.includes("Schlage 3"))return{rezepte:[{name:"Testgericht",mahlzeit:"Abendessen",zeit_min:20,kcal:600,protein:35,zutaten:[{name:"Reis",menge:70,einheit:"g",kategorie:"getr"}],schritte:["kochen"]}]};
+ if(p.includes("einfaches, gesundes Rezept"))return{name:"Bowl",zeit_min:20,kcal:600,protein:35,carbs:60,fat:20,zutaten:[{name:"Reis",menge:70,einheit:"g",kategorie:"getr",g_pro_tasse:185}],schritte:["a"],tipp:"t"};
+ if(p.includes("Checkliste"))return{punkte:["a","b"]};
+ if(p.includes("Stilberaterin"))return{hinweis:"",merkmale:{gesichtsform:"oval",farbtyp:"Sommer",kurz:"x"},farben:{passen:[{name:"Blau",hex:"#3355ff"}],eher_nicht:[]},haare:[{titel:"h",warum:"w"}],makeup:[],schmuck:[],outfit:[],brille:[],anlass:"a"};
+ if(p.includes("Lies, was die Person über ihren Tag")){const T=new Date().toISOString().slice(0,10);return{eintraege:[{typ:"mahlzeit",name:"Pasta mit Tomatensauce",mahlzeit:"Mittagessen",kcal:650,protein:22,datum:T},{typ:"schritte",wert:9000,datum:T},{typ:"schlaf",stunden:7.5,datum:T},{typ:"training",sport:"run",name:"Joggen",minuten:45,intensitaet:"mittel",datum:T},{typ:"training",sport:"strength",name:"Krafttraining",minuten:30,intensitaet:"mittel",datum:T}]}}
+ if(p.includes("Wettkampf vorbereiten"))return{gefunden:true,name:"TCS New York City Half",ort:"New York",land:"USA",datum:"2027-03-21",datum_sicher:false,termin_regel:"jeweils Mitte März",sportart:"laufen",distanz_km:21.1,website:"nyrr.org",hinweis:"Startplätze per Verlosung."};
+ if(p.includes("Foto einer Mahlzeit"))return{name:"Pasta",items:[],kcal:600,protein:25,carbs:70,fat:20,sicherheit:"mittel",tipp:"t",rest_des_tages:"r"};
+ if(p.includes("Schätze"))return{kcal:500,protein:20};
+ return{}};
+const fs=async(i,o)=>{const t="Antwort vom Test-Coach.";if(o&&o.onText)o.onText({text:t});return{text:t}};
+fs.json=async(p)=>J(typeof p==="string"?p:JSON.stringify(p));
+fs.limits=async()=>({maxPromptBytes:262144,images:{maxCount:4,maxInputBytes:1e7,mediaTypes:["image/jpeg"]}});
+try{if(!localStorage.getItem("change-ui"))localStorage.setItem("change-ui",'{"onboarded":true,"lang":"de","consent":{"health":true,"age":true,"v":1}}');if(!localStorage.getItem("change-ent")&&!location.search.includes("noplus"))localStorage.setItem("change-ent",'{"items":{"plus":true}}')}catch(e){}
+const df=o=>{if(o&&typeof o==="object"){Object.values(o).forEach(df);Object.freeze(o)}return o};
+const mdb={doc:p=>({get:async()=>{const x=localStorage.getItem("MOCKDB");return{exists:!!x,data:()=>x?df(JSON.parse(x)):undefined,metadata:{}}},set:async b=>{if(JSON.stringify(b).length>262144)throw{code:"invalid_argument"};localStorage.setItem("MOCKDB",JSON.stringify(b))}})};
+const musr={id:async()=>"u1"};
+try{if(!localStorage.getItem("change-ui"))localStorage.setItem("change-ui",'{"onboarded":true}')}catch(e){}
+window.claude={use:async n=>n==="sample"?fs:n==="db"?mdb:n==="user"?musr:null};</script></head><body>

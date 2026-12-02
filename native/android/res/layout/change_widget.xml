@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cw_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/change_widget_bg">
+    <TextView android:id="@+id/cw_flame" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🔥 0" android:textSize="26sp" android:textStyle="bold" android:textColor="#1B1530" />
+    <TextView android:id="@+id/cw_state" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="12sp" android:textColor="#6B6480" />
+    <TextView android:id="@+id/cw_training" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="6dp" android:maxLines="2" android:ellipsize="end"
+        android:textSize="14sp" android:textStyle="bold" android:textColor="#1B1530" />
+    <TextView android:id="@+id/cw_kcal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="12sp" android:textColor="#6B6480" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+        <TextView android:id="@+id/cw_talk" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🎙 Sprechen" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="13sp"
+            android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:background="@drawable/change_widget_btn" />
+        <TextView android:id="@+id/cw_add" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp" android:text="＋ Eintragen" android:textColor="#1B1530" android:textStyle="bold" android:textSize="13sp"
+            android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:background="@drawable/change_widget_btn2" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Langes Drücken auf das App-Icon: „Sprechen“ und „Eintragen“ – auch als Knopf auf den Homescreen ziehbar. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="voice" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/change_sc_voice" android:shortcutLongLabel="@string/change_sc_voice_long">
+        <intent android:action="android.intent.action.VIEW" android:data="change://voice"
+            android:targetPackage="ch.kompass.lifecoach" android:targetClass="ch.kompass.lifecoach.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="add" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/change_sc_add" android:shortcutLongLabel="@string/change_sc_add">
+        <intent android:action="android.intent.action.VIEW" android:data="change://add"
+            android:targetPackage="ch.kompass.lifecoach" android:targetClass="ch.kompass.lifecoach.MainActivity" />
+    </shortcut>
+</shortcuts>
