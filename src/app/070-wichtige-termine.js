@@ -1,0 +1,23 @@
+/* ============ Wichtige Termine ============ */
+const APP_URL="https://claude.ai/artifact/76hMUMPCmpRT8FERFzGgjM";
+const EVT={pruefung:["Prüfung",["Am Vorabend nur kurz wiederholen, keinen neuen Stoff mehr.","7–9 h schlafen: Schlaf festigt das Gelernte.","Frühstück mit langsamen Kohlenhydraten und Protein, z. B. Haferflocken mit Joghurt.","Wasser und einen Snack einpacken.","Ausweis, Stifte, Taschenrechner am Vorabend bereitlegen.","Vor dem Start: 4 s ein-, 6 s ausatmen. Das beruhigt nachweislich."]],
+ vortrag:["Vortrag",["Am Vortag 2× laut durchsprechen, einmal mit Timer.","Die ersten drei Sätze auswendig können.","Technik prüfen: Laptop, Adapter, Datei zusätzlich als PDF.","Outfit am Vorabend bereitlegen. Ideen im Look-Bereich.","Vorher aufrecht hinstellen und langsam ausatmen. Nervosität ist Energie."]],
+ bewerbung:["Vorstellungsgespräch",["Firma recherchieren, 2–3 eigene Fragen notieren.","Stärken mit je einem kurzen Beispiel vorbereiten.","Weg planen, 10 min Puffer einrechnen.","Gepflegt und passend zur Firma kleiden."]],
+ wettkampf:["Wettkampf",["Am Vortag nur kurz aktivieren, viel trinken.","Abendessen kohlenhydratreich, nichts Neues.","Material am Vorabend packen.","Früh ins Bett."]],
+ termin:["Termin",["Uhrzeit und Weg checken.","Unterlagen bereitlegen."]],
+ fest:["Fest / Ausgang",["Vorher etwas Richtiges essen.","Genug Wasser zwischendurch.","Heimweg planen."]]};
+function linkExam(ev){if(!["pruefung","vortrag"].includes(ev.type))return;S.tasks=S.tasks||[];
+  if(S.tasks.some(t=>t.linkedEvent===ev.id))return;S.tasks.push({id:uid(),title:ev.title,subject:"",kind:ev.type==="vortrag"?"praesentation":"pruefung",due:ev.date,mins:ev.type==="vortrag"?120:180,done:false,topics:[],linkedEvent:ev.id})}
+function eventsOn(d){const k=iso(d);return(S.events||[]).filter(e=>e.date===k).sort((a,b)=>(a.time||"").localeCompare(b.time||""))}
+function upcomingEvents(n=7){const a=iso(today()),b=iso(addDays(today(),n));return(S.events||[]).filter(e=>e.date>=a&&e.date<=b).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time))}
+function eventHints(d){const out=[];const tm=eventsOn(addDays(d,1)).filter(e=>["pruefung","vortrag","bewerbung","wettkampf"].includes(e.type));
+  tm.forEach(e=>out.push({lvl:"info",t:"Morgen: "+e.title,b:`Heute um ${fmt(bedtimeMin()-30)} ins Bett, Training nur locker, Sachen am Abend bereitlegen.`}));return out}
+function evCard(e,compact){const tpl=EVT[e.type]||EVT.termin;const cl=e.checklist&&e.checklist.length?e.checklist:tpl[1].map((t,i)=>({id:"t"+i,t,done:false}));const dd=daysBetween(today(),parseISO(e.date));
+  return`<div class="card evcard stack" style="gap:8px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="chip ${dd===0?"warn":""}">${tpl[0]} · ${dd===0?"heute":dd===1?"morgen":WDL[parseISO(e.date).getDay()]}${e.time?" "+esc(e.time):""}</span><h3 style="margin-top:6px;font-size:17px">${esc(e.title)}</h3>${e.notes?`<p class="small muted">${esc(e.notes)}</p>`:""}</div><button class="x" data-act="ev-del" data-v="${e.id}" aria-label="Löschen">${ICON.x}</button></div>
+   ${compact?"":`<div class="list">${cl.map(c=>`<div class="li" style="padding:6px 0"><button class="check ${c.done?"on":""}" data-act="ev-check" data-v="${e.id}" data-c="${c.id}" aria-label="Erledigt">${c.done?ICON.check:""}</button><div class="main"><span class="small">${esc(c.t)}</span></div><span></span></div>`).join("")}</div>
+   <div class="row" style="gap:8px">${sampleFn?`<button class="btn sm" data-act="ev-ai" data-v="${e.id}" ${planning?"disabled":""}>${planning===e.id?"Erstellt…":"Persönliche Checkliste vom Coach"}</button>`:""}${["vortrag","bewerbung","fest"].includes(e.type)&&mod("look")?`<button class="btn sm ghost" data-act="goto" data-t="ich" data-v="look">Look dafür</button>`:""}</div>`}</div>`}
+async function aiEvent(id){const e=(S.events||[]).find(x=>x.id===id);if(!e||!sampleFn||planning)return;planning=id;render();
+  try{const r=await sampleFn.json(`Erstelle eine kurze, konkrete Vorbereitungs-Checkliste (5–8 Punkte, je max. 12 Wörter, Deutsch, Schweizer Schreibweise) für: ${(EVT[e.type]||EVT.termin)[0]} "${e.title}" am ${e.date} ${e.time||""}. Notizen: ${e.notes||"-"}. Berücksichtige Schlaf (Bettzeit ${fmt(bedtimeMin())}), Essen und Nervosität, wissenschaftlich fundiert. Antworte NUR als JSON: {"punkte":["..."]}`,{cache:false});
+    if(r&&r.punkte&&r.punkte.length){e.checklist=r.punkte.slice(0,10).map(t=>({id:uid(),t:String(t),done:false}));toast("Checkliste erstellt")}}
+  catch(err){toast("Hat nicht geklappt. Versuch es nochmal.")}planning=null;commit()}
+
